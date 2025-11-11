@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>CineTrack 🎥</h1>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('movies') }}">Movies</a>
+      <a href="{{ url_for('watchlist') }}">Watchlist</a>
+      {% if 'user_id' in session %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="center">
+    <h2>Welcome to CineTrack!</h2>
+    <p>Track, rate, and manage your favorite movies with ease.</p>
+    <a href="{{ url_for('movies') }}"><button>Explore Movies</button></a>
+  </main>
+
+  <footer>© 2025 CineTrack | Created by Srivaishnavi</footer>
+</body>
+</html>

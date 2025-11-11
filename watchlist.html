@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Watchlist - CineTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>CineTrack 🎥</h1>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('movies') }}">Movies</a>
+      <a href="{{ url_for('watchlist') }}">Watchlist</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>{{ username }}’s Watchlist</h2>
+    {% if movies %}
+    <table class="watchlist-table">
+      <tr>
+        <th>Movie</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      {% for movie, status in movies %}
+      <tr>
+        <td>{{ movie }}</td>
+        <td>{{ status }}</td>
+        <td>
+          {% if status == 'Not Watched' %}
+            <a href="{{ url_for('mark_watched', movie=movie) }}"><button>Mark as Watched</button></a>
+          {% endif %}
+          <a href="{{ url_for('remove_movie', movie=movie) }}"><button>Remove</button></a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No movies in your watchlist yet.</p>
+    {% endif %}
+  </main>
+
+  <footer>© 2025 CineTrack | Created by Srivaishnavi</footer>
+</body>
+</html>

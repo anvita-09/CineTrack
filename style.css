@@ -1,0 +1,88 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #fff;
+  margin: 0;
+}
+
+header {
+  background-color: #1f1f1f;
+  text-align: center;
+  padding: 20px 0;
+}
+
+nav a {
+  color: #ffcc00;
+  text-decoration: none;
+  margin: 0 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 40px;
+  text-align: center;
+}
+
+button {
+  background-color: #ffcc00;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+footer {
+  background-color: #1f1f1f;
+  text-align: center;
+  padding: 10px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.movie-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.movie-card {
+  background-color: #1f1f1f;
+  padding: 15px;
+  border-radius: 8px;
+  width: 200px;
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.watchlist-table {
+  width: 70%;
+  margin: auto;
+  border-collapse: collapse;
+}
+
+.watchlist-table th, .watchlist-table td {
+  border: 1px solid #ffcc00;
+  padding: 10px;
+}
+
+.center {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.form-box input {
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  width: 200px;
+}

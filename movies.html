@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies - CineTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>CineTrack 🎥</h1>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('movies') }}">Movies</a>
+      <a href="{{ url_for('watchlist') }}">Watchlist</a>
+      {% if 'user_id' in session %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    <h2>Available Movies</h2>
+    <div class="movie-grid">
+      <div class="movie-card">
+        <img src="{{ url_for('static', filename='images/inception.jpg') }}" alt="Inception" />
+        <h3>Inception</h3>
+        <p>Genre: Sci-Fi</p>
+        <a href="{{ url_for('add_to_watchlist', movie='Inception') }}"><button>Add to Watchlist</button></a>
+      </div>
+
+      <div class="movie-card">
+        <img src="{{ url_for('static', filename='images/interstellar.jpg') }}" alt="Interstellar" />
+        <h3>Interstellar</h3>
+        <p>Genre: Adventure</p>
+        <a href="{{ url_for('add_to_watchlist', movie='Interstellar') }}"><button>Add to Watchlist</button></a>
+      </div>
+
+      <div class="movie-card">
+        <img src="{{ url_for('static', filename='images/avatar.jpg') }}" alt="Avatar" />
+        <h3>Avatar</h3>
+        <p>Genre: Fantasy</p>
+        <a href="{{ url_for('add_to_watchlist', movie='Avatar') }}"><button>Add to Watchlist</button></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 CineTrack | Created by Srivaishnavi</footer>
+</body>
+</html>
